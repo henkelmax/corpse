@@ -82,8 +82,8 @@ public class CorpseInventoryScreen extends ScreenBase<CorpseInventoryContainer> 
     }
 
     @Override
-    public void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    public void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         guiGraphics.text(font, corpse.getDisplayName(), 7, 7, FONT_COLOR, false);
         guiGraphics.text(font, playerInventory.getDisplayName(), 7, imageHeight - 96 + 2, FONT_COLOR, false);

@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -33,7 +34,7 @@ public class CorpseInventoryContainer extends CorpseContainerBase implements ITr
 
         for (int i = 0; i < 4; i++) {
             int slotIndex = 3 - i;
-            addSlot(new LockedSlot(armorInventory, slotIndex, 8 + i * 18, 18, true, !editable) {
+            addSlot(new LockedSlot(armorInventory, slotIndex, 8 + i * 18, 18, Slot.Section.EQUIPMENT, true, !editable) {
                 @Override
                 public Identifier getNoItemIcon() {
                     return ARMOR_SLOT_TEXTURES[slotIndex];
@@ -41,7 +42,7 @@ public class CorpseInventoryContainer extends CorpseContainerBase implements ITr
             });
         }
 
-        addSlot(new LockedSlot(offHandInventory, 0, 98, 18, true, !editable) {
+        addSlot(new LockedSlot(offHandInventory, 0, 98, 18, Slot.Section.EQUIPMENT, true, !editable) {
             @Override
             public Identifier getNoItemIcon() {
                 return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
@@ -51,12 +52,12 @@ public class CorpseInventoryContainer extends CorpseContainerBase implements ITr
         int k;
         for (k = 0; k < 3; ++k) {
             for (int j = 0; j < 9; ++j) {
-                addSlot(new LockedSlot(mainInventory, j + k * 9 + 9, 8 + j * 18, 40 + k * 18, true, !editable));
+                addSlot(new LockedSlot(mainInventory, j + k * 9 + 9, 8 + j * 18, 40 + k * 18, Slot.Section.CONTAINER, true, !editable));
             }
         }
 
         for (k = 0; k < 9; ++k) {
-            addSlot(new LockedSlot(mainInventory, k, 8 + k * 18, 98, true, !editable));
+            addSlot(new LockedSlot(mainInventory, k, 8 + k * 18, 98, Slot.Section.CONTAINER, true, !editable));
         }
 
         addPlayerInventorySlots();

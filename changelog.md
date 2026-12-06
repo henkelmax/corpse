@@ -1,1 +1,1 @@
-- Updated Ukrainian translation
+- Updated to 26.4

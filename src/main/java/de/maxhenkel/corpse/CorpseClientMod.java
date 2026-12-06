@@ -2,19 +2,16 @@ package de.maxhenkel.corpse;
 
 import de.maxhenkel.corpse.entities.CorpseRenderer;
 import de.maxhenkel.corpse.events.KeyEvents;
-import de.maxhenkel.corpse.gui.CorpseAdditionalContainer;
-import de.maxhenkel.corpse.gui.CorpseAdditionalScreen;
-import de.maxhenkel.corpse.gui.CorpseInventoryContainer;
-import de.maxhenkel.corpse.gui.CorpseInventoryScreen;
+import de.maxhenkel.corpse.gui.*;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.sdl.SDLScancode;
 
@@ -22,19 +19,24 @@ import org.lwjgl.sdl.SDLScancode;
 @EventBusSubscriber(modid = CorpseMod.MODID, value = Dist.CLIENT)
 public class CorpseClientMod {
 
+    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS = new DeferredClientRegister.EntityRenderers(CorpseMod.MODID);
+    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(CorpseMod.MODID);
+
     public static KeyMapping KEY_DEATH_HISTORY;
+
+    public CorpseClientMod(IEventBus eventBus) {
+        ENTITY_RENDERERS.register(eventBus);
+        MENU_SCREENS.register(eventBus);
+
+        MENU_SCREENS.<CorpseAdditionalContainer, CorpseAdditionalScreen>registerScreen(CorpseMod.CONTAINER_TYPE_CORPSE_ADDITIONAL_ITEMS, (container, inv, title) -> new CorpseAdditionalScreen(container.getCorpse(), inv, container, title));
+        MENU_SCREENS.<CorpseInventoryContainer, CorpseInventoryScreen>registerScreen(CorpseMod.CONTAINER_TYPE_CORPSE_INVENTORY, (container, inv, title) -> new CorpseInventoryScreen(container.getCorpse(), inv, container, title));
+
+        ENTITY_RENDERERS.registerRenderer(CorpseMod.CORPSE_ENTITY_TYPE, CorpseRenderer::new);
+    }
 
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
         NeoForge.EVENT_BUS.register(new KeyEvents());
-
-        EntityRenderers.register(CorpseMod.CORPSE_ENTITY_TYPE.get(), CorpseRenderer::new);
-    }
-
-    @SubscribeEvent
-    static void onRegisterScreens(RegisterMenuScreensEvent containers) {
-        containers.<CorpseAdditionalContainer, CorpseAdditionalScreen>register(CorpseMod.CONTAINER_TYPE_CORPSE_ADDITIONAL_ITEMS.get(), (container, inv, title) -> new CorpseAdditionalScreen(container.getCorpse(), inv, container, title));
-        containers.<CorpseInventoryContainer, CorpseInventoryScreen>register(CorpseMod.CONTAINER_TYPE_CORPSE_INVENTORY.get(), (container, inv, title) -> new CorpseInventoryScreen(container.getCorpse(), inv, container, title));
     }
 
     @SubscribeEvent

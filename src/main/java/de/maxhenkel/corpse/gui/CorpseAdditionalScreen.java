@@ -76,8 +76,8 @@ public class CorpseAdditionalScreen extends ScreenBase<CorpseAdditionalContainer
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
         guiGraphics.text(font, corpse.getDisplayName(), leftPos + 7, topPos + 7, FONT_COLOR, false);
         guiGraphics.text(font, playerInventory.getDisplayName(), leftPos + 7, topPos + imageHeight - 96 + 2, FONT_COLOR, false);
@@ -88,11 +88,11 @@ public class CorpseAdditionalScreen extends ScreenBase<CorpseAdditionalContainer
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
-        if (mouseX >= leftPos + imageWidth - TransferItemsButton.WIDTH - 9 && mouseX < leftPos + imageWidth - 9 && mouseY >= topPos + 5 && mouseY < topPos + 5 + TransferItemsButton.HEIGHT) {
-            guiGraphics.setTooltipForNextFrame(font, Collections.singletonList(Component.translatable("button.corpse.transfer_items").getVisualOrderText()), mouseX - leftPos, mouseY - topPos);
+        if (guiGraphics.mouseX() >= leftPos + imageWidth - TransferItemsButton.WIDTH - 9 && guiGraphics.mouseX() < leftPos + imageWidth - 9 && guiGraphics.mouseY() >= topPos + 5 && guiGraphics.mouseY() < topPos + 5 + TransferItemsButton.HEIGHT) {
+            guiGraphics.setTooltipForNextFrame(font, Collections.singletonList(Component.translatable("button.corpse.transfer_items").getVisualOrderText()), guiGraphics.mouseX() - leftPos, guiGraphics.mouseY() - topPos);
         }
     }
 }

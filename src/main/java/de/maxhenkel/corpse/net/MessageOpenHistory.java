@@ -46,7 +46,7 @@ public class MessageOpenHistory implements Message<MessageOpenHistory> {
         deaths = new ArrayList<>();
         for (int i = 0; i < list.size(); i++) {
             list.getCompound(i).ifPresent(e -> {
-                deaths.add(Death.read(buf.registryAccess(), e));
+                deaths.add(Death.read(buf.registries(), e));
             });
         }
 
@@ -59,7 +59,7 @@ public class MessageOpenHistory implements Message<MessageOpenHistory> {
 
         ListTag list = new ListTag();
         for (Death d : deaths) {
-            CompoundTag c = d.write(buf.registryAccess(), false);
+            CompoundTag c = d.write(buf.registries(), false);
             list.add(c);
         }
 

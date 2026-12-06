@@ -6,6 +6,7 @@ import de.maxhenkel.corpse.CorpseMod;
 import de.maxhenkel.corpse.entities.CorpseEntity;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
@@ -29,9 +30,9 @@ public class CorpseAdditionalContainer extends CorpseContainerBase implements IT
             for (int k = 0; k < 9; k++) {
                 int index = start + k + j * 9;
                 if (index < inventory.getContainerSize()) {
-                    addSlot(new LockedSlot(inventory, index, 8 + k * 18, 19 + j * 18, true, !editable));
+                    addSlot(new LockedSlot(inventory, index, 8 + k * 18, 19 + j * 18, Slot.Section.CONTAINER, true, !editable));
                 } else {
-                    addSlot(new LockedSlot(new SimpleContainer(1), 0, 8 + k * 18, 19 + j * 18, true, true));
+                    addSlot(new LockedSlot(new SimpleContainer(1), 0, 8 + k * 18, 19 + j * 18, Slot.Section.CONTAINER, true, true));
                 }
             }
         }
