@@ -8,6 +8,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.UuidArgument;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.Permissions;
 
 import java.util.UUID;
@@ -15,7 +17,7 @@ import java.util.UUID;
 public class HistoryCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        LiteralArgumentBuilder<CommandSourceStack> literalBuilder = Commands.literal("deathhistory").requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR));
+        LiteralArgumentBuilder<CommandSourceStack> literalBuilder = Commands.literal("deathhistory").requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_MODERATOR)));
 
         literalBuilder.then(Commands.argument("player", EntityArgument.player()).executes((commandSource) -> {
             ServerPlayer player = EntityArgument.getPlayer(commandSource, "player");
