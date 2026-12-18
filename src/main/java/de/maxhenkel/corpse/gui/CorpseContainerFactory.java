@@ -8,12 +8,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-public abstract class CorpseContainerFactory<T extends CorpseContainerBase> implements IContainerFactory<T> {
+public abstract class CorpseContainerFactory<T extends CorpseContainerBase> implements ExtendedMenuSupplier<T> {
 
     @Override
     public T create(int windowId, Inventory inv, RegistryFriendlyByteBuf buffer) {

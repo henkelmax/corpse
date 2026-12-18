@@ -14,30 +14,14 @@ public class Guis {
     }
 
     public static void openAdditionalItems(ServerPlayer player, CorpseEntity corpse, boolean editable, boolean history) {
-        player.openMenu(new CorpseAdditionalItemsContainerProvider(corpse, editable, history), packetBuffer -> {
-            packetBuffer.writeBoolean(history);
-            packetBuffer.writeBoolean(corpse.isAdditionalInventoryEmpty());
-            if (history) {
-                packetBuffer.writeNbt(corpse.getDeath().write(packetBuffer.registries(), false));
-            } else {
-                packetBuffer.writeUUID(corpse.getUUID());
-            }
-        });
+        player.openMenu(new CorpseAdditionalItemsContainerProvider(corpse, editable, history));
     }
 
     public static void openCorpseGUI(ServerPlayer player, CorpseEntity corpse, boolean editable, boolean history) {
         if (corpse.isMainInventoryEmpty() && !corpse.isEmpty()) {
             openAdditionalItems(player, corpse, editable, history);
         } else {
-            player.openMenu(new CorpseContainerProvider(corpse, editable, history), packetBuffer -> {
-                packetBuffer.writeBoolean(history);
-                packetBuffer.writeBoolean(corpse.isAdditionalInventoryEmpty());
-                if (history) {
-                    packetBuffer.writeNbt(corpse.getDeath().write(packetBuffer.registries(), false));
-                } else {
-                    packetBuffer.writeUUID(corpse.getUUID());
-                }
-            });
+            player.openMenu(new CorpseContainerProvider(corpse, editable, history));
         }
     }
 

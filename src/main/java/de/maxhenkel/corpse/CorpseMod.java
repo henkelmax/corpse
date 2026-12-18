@@ -8,7 +8,7 @@ import de.maxhenkel.corpse.events.DeathEvents;
 import de.maxhenkel.corpse.gui.*;
 import de.maxhenkel.corpse.net.*;
 import net.minecraft.core.UUIDUtil;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -45,10 +45,10 @@ public class CorpseMod {
 
     public static final Logger LOGGER = LogManager.getLogger(CorpseMod.MODID);
 
-    private static final DeferredRegister<EntityType<?>> ITEM_REGISTER = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, CorpseMod.MODID);
+    private static final DeferredRegister<EntityType<?>> ITEM_REGISTER = DeferredRegister.create(Registries.ENTITY_TYPE, CorpseMod.MODID);
     public static final DeferredHolder<EntityType<?>, EntityType<CorpseEntity>> CORPSE_ENTITY_TYPE = ITEM_REGISTER.register("corpse", CorpseMod::createCorpseEntityType);
 
-    private static final DeferredRegister<MenuType<?>> MENU_REGISTER = DeferredRegister.create(BuiltInRegistries.MENU, CorpseMod.MODID);
+    private static final DeferredRegister<MenuType<?>> MENU_REGISTER = DeferredRegister.create(Registries.MENU, CorpseMod.MODID);
     public static final DeferredHolder<MenuType<?>, MenuType<CorpseAdditionalContainer>> CONTAINER_TYPE_CORPSE_ADDITIONAL_ITEMS = MENU_REGISTER.register("corpse_additional_items", CorpseMod::createCorpseAdditionalItemsMenuType);
     public static final DeferredHolder<MenuType<?>, MenuType<CorpseInventoryContainer>> CONTAINER_TYPE_CORPSE_INVENTORY = MENU_REGISTER.register("corpse_inventory", CorpseMod::createCorpseInventoryMenuType);
 
@@ -91,9 +91,8 @@ public class CorpseMod {
     private static EntityType<CorpseEntity> createCorpseEntityType() {
         return CommonRegistry.registerEntity(CorpseMod.MODID, "corpse", MobCategory.MISC, CorpseEntity.class, corpseEntityBuilder -> {
             corpseEntityBuilder
-                    .setTrackingRange(128)
-                    .setUpdateInterval(1)
-                    .setShouldReceiveVelocityUpdates(true)
+                    .clientTrackingRange(128)
+                    .updateInterval(1)
                     .sized(2F, 0.5F)
                     .eyeHeight(0.25F);
         });

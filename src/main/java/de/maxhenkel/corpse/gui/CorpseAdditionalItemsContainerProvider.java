@@ -1,6 +1,7 @@
 package de.maxhenkel.corpse.gui;
 
 import de.maxhenkel.corpse.entities.CorpseEntity;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,6 +24,17 @@ public class CorpseAdditionalItemsContainerProvider implements MenuProvider {
     @Override
     public Component getDisplayName() {
         return corpse.getDisplayName();
+    }
+
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBoolean(history);
+        buffer.writeBoolean(corpse.isAdditionalInventoryEmpty());
+        if (history) {
+            buffer.writeNbt(corpse.getDeath().write(buffer.registries(), false));
+        } else {
+            buffer.writeUUID(corpse.getUUID());
+        }
     }
 
     @Nullable
